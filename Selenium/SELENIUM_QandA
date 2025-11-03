@@ -1,0 +1,528 @@
+SELENIUM:-
+----------
+ Q.1 What is Selenium?
+→ Selenium is an open-source automation tool for web applications.
+
+Q.2 How do you handle dynamic elements (changing IDs)?
+→ Use relative XPath, CSS selectors, contains(), starts-with(), or dynamic waits.
+
+Q.3 How to perform mouse hover / drag & drop?
+→ Use Actions class → moveToElement() for hover, dragAndDrop() for drag & drop.
+
+Q.4Difference between find_element and find_elements?
+→ find_element → returns first match (single WebElement).
+find_elements → returns list of all matching elements.
+
+Q.5Difference between implicit wait, explicit wait, and fluent wait?
+→ Implicit → global wait for all elements.
+Explicit → wait for specific condition.
+Fluent → explicit wait + polling frequency + ignore exceptions.
+
+Q.6How do you switch to a frame?
+→ driver.switchTo().frame(index/name/element).
+
+Q.7 How to handle JavaScript alerts?
+→ driver.switchTo().alert().accept() / dismiss() / getText() / sendKeys().
+
+Q.8 Difference between Absolute XPath vs Relative XPath?
+→ Absolute → full path from root (/html/body/...).
+Relative → partial path (//tag[@attr='value']), more flexible.
+
+Q.9 What are shadow DOM elements and how do you handle them?
+→ Elements inside shadow root (not accessible directly).
+Handle using JavascriptExecutor with shadowRoot.
+
+Q.10 How to handle multiple windows?
+→ Use driver.getWindowHandles() → switch with driver.switchTo().window(handle).
+
+
+Selenium 3‑4 Advanced/Intermediate Interview Questions & Answers
+
+What are the main differences between Selenium 3 and Selenium 4?
+Answer:
+
+Selenium 4 supports the W3C WebDriver standard, which improves compatibility across browsers.
+
+It has improved WebDriver APIs (e.g. relative locators: above, below, etc.).
+
+Better support for Chrome DevTools Protocol (CDP) to do network, performance, etc. monitoring.
+
+Changed how Grid works: Selenium Grid 4 supports more features (e.g. Docker, scaling).
+
+Improved Selenium IDE with better recorder and playback.
+
+Explain the Page Object Model (POM). Why is it useful?
+Answer:
+
+It’s a design pattern: each web page corresponds to a class, encapsulating its elements and interactions.
+
+Helps in maintainability: if page UI changes, only the page class needs update.
+
+Improves readability, reusability, reduces duplication in tests.
+
+What is Page Factory? How does it differ from simple POM?
+Answer:
+
+Page Factory is a Selenium support class (in Java) to instantiate and initialize WebElements using annotations like @FindBy.
+
+Lazy loading: Page Factory helps to lazy‑load elements (they are not located until used).
+
+Compared to hand‑coding locators in each method, it makes code cleaner.
+
+What are different locators available in Selenium? Which ones are preferable and why?
+Answer:
+
+ID, name, className, tagName, linkText, partialLinkText, CSS Selector, XPath.
+
+Prefer ID (unique, fast), then CSS selectors (faster than XPath typically, less brittle), then XPath for complex relations. Avoid type or position‑based XPath as they break easily.
+
+How do you handle dynamic web elements (elements whose attributes change dynamically)?
+Answer:
+
+Use dynamic XPath/CSS selectors: e.g. contains(), starts‑with(), ends‑with() for attributes.
+
+Use relative locators.
+
+Use wait strategies (explicit/fluent wait) to wait until element is present/visible/clickable.
+
+Use JavaScript to locate via DOM if standard locator fails.
+
+What are the types of waits in Selenium? Explain their pros and cons.
+Answer:
+
+Implicit Wait: applies globally, simpler, but may slow tests if overused.
+
+Explicit Wait: waits for specific condition for given element; more precise.
+
+Fluent Wait: a version of explicit wait that polls at intervals and can ignore some exceptions.
+
+Thread.sleep(): always bad practice; rigid, not adaptive.
+
+What is the WebDriver interface, and how do different Drivers (e.g. ChromeDriver, GeckoDriver) implement it?
+Answer:
+
+WebDriver is an interface in Selenium API. Drivers like ChromeDriver, FirefoxDriver, etc., implement this interface.
+
+They provide concrete implementations for methods like get(), findElement(), executeScript(), etc.
+
+Browser communication is done via browser-specific executables or via W3C standard in modern versions.
+
+Explain how to handle multiple windows or tabs in Selenium.
+Answer:
+
+Use driver.getWindowHandles() to get all window IDs.
+
+Switch between windows using driver.switchTo().window(windowHandle).
+
+Once operations are done, you can switch back or close unwanted windows.
+
+How to handle frames and iframes?
+Answer:
+
+Switch to the frame using driver.switchTo().frame() (by index, name/id, or WebElement).
+
+After operations, switch back via driver.switchTo().defaultContent() or parentFrame().
+
+Be mindful of nested frames.
+
+How to handle alerts, pop‑ups, and modal dialog boxes?
+Answer:
+
+Use driver.switchTo().alert() to handle JavaScript alerts: accept, dismiss, getText, sendKeys (if prompt).
+
+For HTML popups or modal dialogs (which are part of DOM), locate the element and act.
+
+For OS‑level popups (file upload dialogs etc.), use tools like AutoIT, Robot class, or JavaScript approach.
+
+Difference between driver.close() and driver.quit().
+Answer:
+
+close() closes the current browser window being focused.
+
+quit() closes all windows and ends the WebDriver session.
+
+What is the difference between driver.get("URL") vs driver.navigate().to("URL")?
+Answer:
+
+get() waits until page is fully loaded.
+
+navigate().to() does the same but is part of navigation methods that also include back(), forward(), refresh().
+
+Explain Actions class. Give examples where it's useful.
+Answer:
+
+For complex user interactions: drag‑and‐drop, hover over, right click (context click), key press, etc.
+
+For example: Actions.moveToElement(...), clickAndHold(), release(), dragAndDrop().
+
+What are exceptions you have encountered in Selenium WebDriver? How did you handle them?
+Answer:
+
+Examples: NoSuchElementException, StaleElementReferenceException, TimeoutException, ElementNotInteractableException, WebDriverException etc.
+
+Strategies: use explicit waits, retry logic, catch exceptions, re‑locate elements, avoid stale references by re‑finding, proper page load waits.
+
+How do you take screenshots in Selenium; what formats, when, how?
+Answer:
+
+Use TakesScreenshot interface: getScreenshotAs(OutputType.FILE or BYTES).
+
+Save the file via utilities (e.g. Apache Commons IO).
+
+Useful on failure of test, for debugging. Also for documentation.
+
+How do you manage browser cookies in Selenium?
+Answer:
+
+Methods like addCookie(), getCookieNamed(), getCookies(), deleteCookieNamed(), deleteAllCookies().
+
+Can manipulate them to simulate sessions etc.
+
+What is TestNG? How is it used with Selenium?
+Answer:
+
+TestNG is a testing framework for Java with features like annotations (@Test, @BeforeMethod, etc.), grouping, priority, data provider, parallel execution.
+
+Enables configurable test runs, better reporting, listener support etc.
+
+What is a Data‑Driven framework vs Keyword‑Driven vs Hybrid frameworks?
+Answer:
+
+Data‑Driven: test logic is separated from test data (data in Excel, CSV, DB, etc.). Same script runs with multiple data sets.
+
+Keyword‑Driven: uses keywords representing actions (e.g. “click”, “input”) in external files; mapping to code.
+
+Hybrid: mix of both to leverage advantages.
+
+How do you design a robust automation framework? What components should it include?
+Answer:
+
+Components: test data management, reporting, logging, configuration management, test scripts, reusable utilities, page objects, locators, environment setup, integration with version control and CI/CD.
+
+Also ensure modularity, maintainability, scalability, parallel execution, good error handling.
+
+How do you do cross‑browser testing using Selenium?
+Answer:
+
+Using different WebDrivers (ChromeDriver, GeckoDriver, EdgeDriver etc.).
+
+Use Selenium Grid (Hub + Node) to run tests on multiple OS/browser combinations.
+
+Or use cloud services (BrowserStack, Sauce Labs).
+
+What is Selenium Grid; what are its advantages and challenges?
+Answer:
+
+Grid allows running tests in parallel on different machines, browsers, OS combinations.
+
+Advantages: faster feedback, coverage across environments.
+
+Challenges: setup and configuration, managing nodes, flaky tests due to remote delays, network latencies, version mismatches.
+
+What are relative locators in Selenium 4? Give examples.
+Answer:
+
+New locators like driver.findElement(RelativeLocator.with(By.tagName(“tag”)).above(anotherElement)), below, toLeftOf, toRightOf, near.
+
+Useful when exact xpath is hard, but relative position known.
+
+How to execute JavaScript via Selenium?
+Answer:
+
+Using JavascriptExecutor: executeScript("script", args…) or executeAsyncScript(...).
+
+Useful for scrolling, manipulating the DOM, getting properties not exposed, dealing with tricky events.
+
+How do you handle file uploads and downloads in Selenium?
+Answer:
+
+For upload: send the file path to input type="file". If system dialog appears, use Robot or AutoIT.
+
+For download: setting browser profile preferences (e.g. auto‑save), disabling “confirm download”, specifying download directory.
+
+What’s your strategy to deal with flaky tests (intermittent failures)?
+Answer:
+
+Identify the root cause: timing issues, dynamic content, environment instability.
+
+Add appropriate waits, retry logic, stabilize locators.
+
+Ensure test isolation (clean state).
+
+Logging and screenshots to debug.
+
+What are WebDriver listeners (or EventListeners)? Why/when do you use them?
+Answer:
+
+Mechanism to listen to WebDriver events (before/after click, find element etc.).
+
+Useful for logging, reporting, enhanced debugging, capturing screenshots automatically on failure or before important steps.
+
+How do you integrate Selenium tests into CI/CD (e.g. Jenkins, GitLab, etc.)?
+Answer:
+
+Use build tools like Maven/Gradle to trigger test runs.
+
+Jenkins pipelines to pull code from VCS, run tests, collect reports.
+
+Use test reports (HTML/XML), artifact storage.
+
+Parallelism, environment setup (drivers, browsers) on CI agents.
+
+How do you handle versioning of drivers and browsers?
+Answer:
+
+Keep drivers updated matching browser versions.
+
+Use WebDriverManager or similar to auto‑manage driver binaries.
+
+Use containerization or VM snapshots on CI to freeze browser versions.
+
+What is headless browser mode? When would you use it and what are its pros/cons?
+Answer:
+
+Running browsers without UI (e.g. Chrome headless).
+
+Pros: faster, resource efficient, useful for CI, automation where display not needed.
+
+Cons: some UI issues may not appear; debugging harder; behavior of UI elements or CSS/animations may differ.
+
+Explain how you’d test performance of page load using Selenium (or indirectly).
+Answer:
+
+Use Navigation Timing API via JavaScript execution to get page load metrics.
+
+Integrate with browser dev tools protocol (if supported) to get request/response timings.
+
+Or use external tools specialized for performance.
+
+How do you manage test data?
+Answer:
+
+Using external sources: Excel, CSV, JSON, database.
+
+Use fixtures or seed data.
+
+Reset the state before each test (or after), isolate data.
+
+How do you maintain and update locators when UI changes often?
+Answer:
+
+Use centralized locator repository or object repository.
+
+Use more robust locators: IDs, stable attributes, avoid absolute paths.
+
+Code reviews of locators; use tools to detect broken locators.
+
+How do you ensure your tests are maintainable and readable?
+Answer:
+
+Use POM, well‑named methods.
+
+Document test steps or name tests clearly.
+
+Use code style / standards.
+
+Avoid duplication; use helper methods.
+
+What metrics do you track (or have you tracked) to measure automation effectiveness?
+Answer:
+
+Test coverage (automated vs manual).
+
+Pass/fail rates.
+
+Flaky test counts.
+
+Execution time.
+
+Time to detect issue.
+
+How do you mock or stub external dependencies if your web app calls external services?
+Answer:
+
+Use local mock servers.
+
+Use network interception or proxy tools.
+
+Use JavaScript injection or browser dev tools if feasible.
+
+Explain how you’d debug a test failure that occurs only in CI but not locally.
+Answer:
+
+Check browser versions, driver versions.
+
+Check environment (headless vs headed).
+
+Check timing issues or waits.
+
+Check data or state differences.
+
+Enable enhanced logging, capture screenshots.
+
+How do you execute tests in parallel in Selenium? What caveats are there?
+Answer:
+
+Use TestNG with parallel annotation, or use multiple threads.
+
+Use Selenium Grid / distributed execution.
+
+Caveats: shared resources (same data, browsers), test isolation, flaky behavior, synchronization issues.
+
+What is a “Fluent Wait”? How is it different from WebDriverWait?
+Answer:
+
+Fluent wait allows specifying polling interval and ignoring certain exceptions.
+
+WebDriverWait is a more specific/standardized explicit wait (which internally is fluent).
+
+What is StaleElementReferenceException? Under what circumstances does it happen and how do you fix it?
+Answer:
+
+It happens when the DOM has changed, e.g. element was refreshed or reloaded, so old WebElement reference becomes invalid.
+
+Fix: re‑find the element when needed, use waits, avoid storing WebElements for too long.
+
+Difference between findElement and findElements.
+Answer:
+
+findElement returns single WebElement; throws exception if not found.
+
+findElements returns list of WebElements; returns empty list if none found.
+
+How do you compare expected vs actual results in Selenium tests?
+Answer:
+
+Use assertions (from TestNG / JUnit) like assertEquals, assertTrue etc.
+
+Additional checks: comparing text, attributes, style, presence of certain elements etc.
+
+How do you handle stale or stale‑looking AJAX content / dynamic DOM?
+Answer:
+
+Wait until AJAX requests are completed (using explicit wait or synchronization).
+
+Wait for elements to appear or become stable.
+
+Possibly use JavaScript to check status or condition.
+
+What are the trade‑offs between using CSS selectors vs XPath?
+Answer:
+
+CSS is generally faster, simpler, less verbose.
+
+XPath is more powerful for navigating complex relationships (ancestors, siblings).
+
+XPath may be slower in some browsers; XPath expressions more brittle when structure changes.
+
+Describe how you would design test suites (smoke, regression, sanity) using Selenium.
+Answer:
+
+Define which tests belong to each suite (e.g. regression: all tests; smoke: minimal critical flows).
+
+Use tags or groups (in TestNG) to mark tests.
+
+Prioritize fast runs for critical functionality.
+
+What’s the difference between Assert and SoftAssert in TestNG?
+Answer:
+
+Assert halts test execution immediately when a check fails.
+
+SoftAssert allows collecting multiple failures and reporting them at the end; test continues after a failure.
+
+How do you manage version control for your automation scripts?
+Answer:
+
+Use git (or others) branching strategy.
+
+Maintain code reviews.
+
+Maintain proper structure, modules.
+
+Tag release versions.
+
+How to generate test reports? Which report tools have you used?
+Answer:
+
+TestNG built‑in reports (HTML), extent reports, Allure report.
+
+Logging frameworks (log4j) plus report aggregation.
+
+Screenshots on failure, embedding in reports.
+
+Have you integrated Selenium with behavior‑driven development (BDD) tools like Cucumber? How?
+Answer:
+
+Define feature files in Gherkin, define step definitions which call Selenium code.
+
+Hooks (@Before, @After) for setup/teardown.
+
+Use reporting plugin.
+
+What is implicit vs explicit wait? Which one do you prefer in which scenario?
+Answer:
+
+Implicit wait sets a default polling time for locating elements — good for simple and stable UIs.
+
+Explicit wait is better for specific cases (e.g. waiting for element to be clickable, for an AJAX to finish).
+
+Usually, prefer explicit waits for reliability; avoid mixing too much implicit + explicit waits.
+
+How do you handle synchronization when web pages are slow or network speed varies?
+Answer:
+
+Explicit / fluent waits.
+
+Possibly retry mechanism.
+
+Design tests to wait or poll for element state.
+
+Use techniques to simulate network latency if needed in dev / test environment for replicating issues.
+
+What improvements/setup would you bring if you join a team with weak automation practices?
+Answer:
+
+Introduce modular framework design (POM).
+
+Enforce locator standards, code reviews.
+
+Set up CI/CD if missing.
+
+Add reporting & logs; handle flaky tests.
+
+Define test coverage, metrics.
+
+How does Selenium interact with browser internally (architecture)?
+Answer:
+
+Client binds provide APIs in language (Java, Python etc.).
+
+For modern browsers, a driver executable (like chromedriver) acts as a bridge. It implements WebDriver W3C protocol.
+
+Commands from client go to driver → driver communicates with browser via JSON‑over‑HTTP or other protocol.
+
+What is DesiredCapabilities or Options (e.g. ChromeOptions)?
+Answer:
+
+Used to set or modify browser behavior: e.g. disable notifications, set headless mode, accept insecure certificates.
+
+ChromeOptions, FirefoxOptions etc. allow customizing driver startup.
+
+How do you do browser compatibility testing for mobile browsers?
+Answer:
+
+Use responsive design mode / mobile emulation in Chrome.
+
+Use real devices or device emulators/simulators.
+
+Use cloud device farms (e.g. BrowserStack, Sauce Labs).
+
+Have you used Selenium with non‑UI tests (e.g. shadow DOM, web components)? How?
+Answer:
+
+Shadow DOM: need to traverse using JavaScript executor because normal locators may not access shadow roots.
+
+Sometimes use executeScript("return document.querySelector(...).shadowRoot.querySelector(...)").
+
+

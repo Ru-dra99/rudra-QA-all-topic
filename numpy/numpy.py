@@ -1,0 +1,6 @@
+arr = [1,2,3,4]
+print(arr)
+
+import numpy as np
+arr = np.arr([1,2,3,4,])
+print(arr)

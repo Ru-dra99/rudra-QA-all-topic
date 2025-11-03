@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.4 on win32)" generated="2025-10-12T15:04:54.176629" rpa="false" schemaversion="5">
+<suite id="s1" name="Hrml" source="D:\TREENETRACLASSNOTES\TREENETRA_AT_21\AutomationFramework\OrangeHRMrobot\check\orangehrm\hrml.robot">
+<kw name="Open Browser To OrangeHRM" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-12T15:04:54.309588" level="INFO">Opening browser 'Chrome' to base url 'https://opensource-demo.orangehrmlive.com/web/index.php/auth/login'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-12T15:04:54.309388" elapsed="4.092867"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-12T15:04:58.402438" elapsed="0.036160"/>
+</kw>
+<status status="PASS" start="2025-10-12T15:04:54.308976" elapsed="4.129735"/>
+</kw>
+<test id="s1-t1" name="OrangeHRM Login Test" line="18">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath =//input[@name='username']</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-12T15:04:58.439629" elapsed="0.469868"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-12T15:04:58.910046" level="INFO">Typing text 'Admin' into text field 'name =username'.</msg>
+<arg>name =username</arg>
+<arg>${USERNAME}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-12T15:04:58.909806" elapsed="0.070017"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-12T15:04:58.980658" level="INFO">Typing text 'admin123' into text field 'name = password'.</msg>
+<arg>name = password</arg>
+<arg>${PASSWORD}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-12T15:04:58.980407" elapsed="0.112664"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-10-12T15:04:59.093576" level="INFO">Clicking button 'xpath = //button[@type='submit']'.</msg>
+<arg>xpath = //button[@type='submit']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-12T15:04:59.093353" elapsed="1.255027"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//span[text()='Dashboard']</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-12T15:05:00.348944" elapsed="0.448310"/>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<msg time="2025-10-12T15:05:00.805369" level="INFO">Page title is 'OrangeHRM'.</msg>
+<arg>${LOG IN PAGE TITLE}</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="PASS" start="2025-10-12T15:05:00.797659" elapsed="0.007799"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Successfully Logged in to OrangeHRM</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-10-12T15:05:00.805837" elapsed="0.001010"/>
+</kw>
+<doc>Verify successful login to OrangeHRM demo site</doc>
+<status status="PASS" start="2025-10-12T15:04:58.438779" elapsed="2.368922"/>
+</test>
+<test id="s1-t2" name="Go To Admin Page" line="28">
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//span[text()='Admin']</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-12T15:05:00.827755" elapsed="0.009965"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-10-12T15:05:00.838254" level="INFO">Clicking element 'xpath=//span[text()='Admin']'.</msg>
+<arg>xpath=//span[text()='Admin']</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-12T15:05:00.838074" elapsed="1.143939"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<msg time="2025-10-12T15:05:01.982608" level="FAIL">'{ADMIN_URL}' does not contain 'admin'</msg>
+<arg>{ADMIN_URL}</arg>
+<arg>admin</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="FAIL" start="2025-10-12T15:05:01.982401" elapsed="0.000332">'{ADMIN_URL}' does not contain 'admin'</status>
+</kw>
+<doc>Verify admin page is open or not.</doc>
+<status status="FAIL" start="2025-10-12T15:05:00.827328" elapsed="1.155632">'{ADMIN_URL}' does not contain 'admin'</status>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-12T15:05:01.983807" elapsed="2.290705"/>
+</kw>
+<status status="FAIL" start="2025-10-12T15:04:54.177679" elapsed="10.097043"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Hrml" id="s1" pass="1" fail="1" skip="0">Hrml</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

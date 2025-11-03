@@ -1,0 +1,128 @@
+# pip install playwright
+#playwright install
+from xml.etree.ElementPath import xpath_tokenizer
+
+#import playwright
+from playwright.sync_api import sync_playwright
+from playwright.async_api import async_playwright, Selectors
+import asyncio
+
+from TREENETRA_AT_19.ETL_automation.TransformationETL.code import excel_path
+
+#open the browser
+# '''with sync_playwright() as p:'''
+'''async with async_playwright() as p:'''
+
+#lunch the browser
+'''browser = p.chromium.launch(headless=False)'''
+
+#open a new page
+'''page = browser.new_page()'''
+
+#navigate a url
+'''page.goto("https://www.wikipedia.org/")'''
+
+#browser close
+'''browser.close()'''
+
+# there are 8 types of locators in playwright
+'''
+Css Selector
+Text Selector
+xpath
+nth index
+get by role
+get by place holder
+get by test id
+get by label
+'''
+
+#click element
+'''page.click("xpath/css")'''
+
+#Fill text box
+'''page.fill("locater","text")
+page.locater("locater").fill("text")'''
+
+#Handel the Radio Button and Check box
+'''page.ckeck("locater")
+
+check() :- select radio or checkbox
+uncheck(() :- remove the tick if its already checked
+'''
+
+#Handel alerts/popup
+'''
+page.click("locater")
+
+page.on("dialog", lambda dialog:dialog.accept())
+
+page.on("dialog",handeler)--> listen for alert , confirm or promot
+dialog.accept() : click ok
+dialog.cancel():--> Clicks cancels
+dialog.message --> Return alert text
+'''
+
+#Handel Dropdown( Static Dropdown:- select)
+'''page.select_option("#country","india")
+page.select_option("#country",label="india")
+page.select_option("#country",option="")'''
+
+
+#Auto suggestive drop down
+'''page.fill("locater","ind")
+page.wait_for_timeout(1000)
+page.click("locaters")'''
+
+#handel window and multi- window
+
+"""with page.execpt_popup() as popup_info:
+    page.click("locator---windows")
+
+new_page = popup_info.value
+print(new_page.title)
+new_page.close()"""
+
+
+#except_popup :- waits for a new window
+#popup_info.value :- return the new tab/ window object
+# then we can perform any action ., clikc(), fill(), close()
+
+#Handel iframe
+
+'''frame = page.frame(id=)
+frame = page.framee(name=)
+frame.fill()'''
+
+'''
+page.frame() :-- access iframe using name or id, URL
+perform operations (click, fill ) inside that iframe.
+
+'''
+
+
+#Take the screenshot
+'''page.screemshoot(path= "")
+
+path :- where programmer wants to save the screenshot
+'''
+
+#Excute Java script or Query Excetor
+
+'''title = page.evaluate("java scripts programm")
+print(title)
+
+evaluate() :- excutes java scripts code directly on the browser page
+
+'''
+
+#Cross browser Testing
+
+'''all_browser = [p.chromium,p.firefox, p.webkit]
+
+for browser_type in all_browser:
+    browser = browser_type.launch(headless=False)
+    page = browser.new_page()
+    page.goto("https://www.wikipedia.org/")
+    print(browser_type.name)
+    browser.close()'''

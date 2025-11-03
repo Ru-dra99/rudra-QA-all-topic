@@ -1,0 +1,143 @@
+Selenium Interview Questions and Answers
+----------------------------------------
+What is Selenium?
+
+Selenium is an open-source tool used for automating web browsers. It supports multiple programming languages like Java, Python, C#, etc.
+What are the components of Selenium?
+
+Selenium has four components: Selenium IDE, Selenium RC (deprecated), Selenium WebDriver, and Selenium Grid.
+What is WebDriver in Selenium?
+------------------------------
+WebDriver is a Selenium tool used to automate web application testing to verify that it works as expected.
+=========================================================================================================
+What are locators in Selenium?
+Locators are used to find HTML elements on a web page. Common locators include ID, Name, Class Name, Tag Name, Link Text, XPath, and CSS Selector.
+
+What is find_element() vs find_elements()?
+`find_element()` returns the first matching element, while `find_elements()` returns a list of all matching elements.
+
+What is the difference between Selenium 3 and Selenium 4?
+Selenium 4 includes features like relative locators, improved IDE, W3C WebDriver standard, and native support for Chrome DevTools.
+
+What is By.ID, By.NAME, etc.?
+These are locator strategies in Selenium used to find elements by their attributes like ID, Name, Class, etc.
+
+What is XPath?
+XPath is a syntax used to locate elements based on their XML path in the HTML document.
+
+Difference between Absolute XPath and Relative XPath?
+Absolute XPath starts from the root (/html), while Relative XPath starts from the middle of the DOM using '//'.
+
+What is CSS Selector?
+CSS Selector is a pattern used to select HTML elements based on their CSS attributes.
+
+What is link text and partial link text?
+They are used to locate links by their exact or partial visible text.
+
+How many types of relative XPath are there?
+Common types include: `//tag[@attribute='value']`, `//tag[text()='value']`, `//tag[contains(text(),'value')]`, `//tag[contains(@attribute,'value')]`, and sibling axes.
+
+How to send data to a text box?
+Locate the element and use `send_keys('your text')` method.
+
+What is send_keys()?
+It simulates keyboard typing into an input field.
+
+How to click a button?
+Use `element.click()` after locating the button.
+
+Difference between click() and ActionChains().click()?
+`click()` is a direct click, while `ActionChains().click()` is used for complex interactions like hovering before clicking.
+
+What is hover and how to handle it?
+Hover is moving the mouse over an element. Use `ActionChains().move_to_element(element).perform()`.
+
+What is drag and drop?
+Dragging an element and dropping it into another. Use `drag_and_drop(source, target).perform()`.
+
+What is double click?
+A mouse action to click twice. Use `ActionChains().double_click(element).perform()`.
+
+What is wait mechanism?
+It ensures Selenium waits for elements to load before interacting with them.
+
+What is implicit wait?
+A global wait that applies to all elements. Use `driver.implicitly_wait(seconds)`.
+
+What is explicit wait?
+Waits for a specific condition using `WebDriverWait` and `expected_conditions`.
+
+What is fluent wait?
+Similar to explicit wait but allows custom polling intervals and ignored exceptions.
+
+What are expected conditions?
+Pre-defined conditions to wait for, like `element_to_be_clickable`, `visibility_of_element_located`, etc.
+
+What is an iframe?
+An inline frame used to embed another document within the current HTML page.
+
+How to handle iframes in Selenium?
+Use `driver.switch_to.frame(name_or_index)` to switch and `driver.switch_to.default_content()` to exit.
+
+Difference between frame and iframe?
+Both are similar, but `<frame>` is used in framesets (older), while `<iframe>` is standard in HTML5.
+
+What is a window in Selenium?
+A browser window or tab. Selenium can switch between them using window handles.
+
+How to handle multiple windows?
+Use `driver.window_handles` to get all windows and `driver.switch_to.window(handle)` to switch.
+
+What is a dropdown?
+A form element that allows users to select one or more options.
+
+How many types of dropdowns?
+Two: Single-select and multi-select dropdowns.
+
+What is select dropdown?
+A `<select>` HTML element handled with Selenium's `Select` class.
+
+What is auto-select?
+A dropdown that shows suggestions as you type (like search bars).
+
+What is deselect?
+Used with multi-select dropdowns to unselect an option using `deselect_by_*` methods.
+
+What is assertion in Selenium?
+A way to validate expected outcomes using testing frameworks like `unittest` or `pytest`.
+
+Difference between assertion and verification?
+Assertions stop the test on failure; verifications log the failure but continue the test.
+
+What is an alert?
+A popup message box that requires user interaction.
+
+How to handle alert popups?
+Use `driver.switch_to.alert` then `accept()`, `dismiss()`, or `send_keys()`.
+
+Difference between alert and popup?
+Alerts are browser-generated (JavaScript), while popups can be HTML-based dialogs or new windows.
+
+How to take a screenshot in Selenium?
+Use `driver.save_screenshot('filename.png')` to capture the browser screen.
+
+How to scroll the page?
+Use JavaScript: `driver.execute_script('window.scrollBy(0,1000)')` or scroll to an element.
+
+How to execute JavaScript in Selenium?
+Use `driver.execute_script('your JS code')`.
+
+What is driver.get()?
+Loads a new web page in the current browser session.
+
+What is driver.close() vs driver.quit()?
+`close()` closes current tab, `quit()` closes entire browser.
+
+What is driver.switch_to.default_content()?
+Switches Selenium’s context back to the main (default) page from a frame or iframe.
+
+How to handle file upload?
+Use `send_keys('file_path')` on a file input element.
+
+How to handle dynamic web tables?
+Use XPath or CSS selectors to locate rows, columns, or specific cells based on their content.
